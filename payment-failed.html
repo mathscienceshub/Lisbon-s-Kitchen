@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lisbon's Kitchen | Payment Failed</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a class="brand" href="index.html#home" aria-label="Lisbon's Kitchen home">
+        <span class="brand-mark">L</span>
+        <span class="brand-text"><strong>LISBON'S</strong><em>KITCHEN</em></span>
+      </a>
+      <div class="nav-links open-on-payment">
+        <a href="index.html#menu">Menu</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="admin.html">Staff</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="payment-page failed-hero">
+    <section class="payment-card">
+      <p class="eyebrow">Payment Failed</p>
+      <h1>The payment could not be completed.</h1>
+      <p>Please try again or contact Lisbon's Kitchen on WhatsApp to arrange another payment method.</p>
+      <div class="payment-order-line">
+        <span>Order number</span>
+        <strong id="paymentOrderId">Loading...</strong>
+      </div>
+      <div id="paymentStatusBox" class="payment-status-box">
+        <p class="payment-page-note">Reading order status...</p>
+      </div>
+      <div class="payment-actions">
+        <a class="primary-btn" href="index.html#menu">Back to Menu</a>
+        <a class="secondary-btn" href="https://wa.me/27000000000" target="_blank" rel="noopener">WhatsApp Shop</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="payment-status.js"></script>
+</body>
+</html>

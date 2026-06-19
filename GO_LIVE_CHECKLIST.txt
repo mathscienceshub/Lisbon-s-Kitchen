@@ -1,0 +1,17 @@
+LISBON'S GO-LIVE CHECKLIST
+
+[ ] Website opens on HTTPS
+[ ] Menu loads correctly
+[ ] Cart and quantities work
+[ ] Cash/WhatsApp order works
+[ ] Online Yoco checkout creates a hosted checkout
+[ ] Yoco webhook marks paid orders as Paid
+[ ] Shop WhatsApp alert works after payment
+[ ] Customer tracking page works
+[ ] Admin login password changed
+[ ] TOKEN_SECRET changed
+[ ] PUBLIC_SITE_URL set to final domain
+[ ] WhatsApp customer templates approved if using proactive customer updates
+[ ] Database backup downloaded
+[ ] Staff knows how to update order status
+[ ] Staff knows how to print kitchen slip and customer receipt

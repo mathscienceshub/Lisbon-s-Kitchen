@@ -1,0 +1,9 @@
+{
+  "name": "Lisbon's Kitchen",
+  "short_name": "Lisbon's",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff7db",
+  "theme_color": "#009b3a",
+  "description": "Lisbon's Kitchen online ordering website with kota, wings and combo specials."
+}

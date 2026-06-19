@@ -1,0 +1,37 @@
+LISBON'S KITCHEN - YOCO CHECKOUT SETUP
+
+This version prepares the site for safe hosted online payments.
+Customers do NOT enter card details on the Lisbon's Kitchen website. They are redirected to Yoco's secure hosted checkout page.
+
+LOCAL TEST STEPS
+1. Create a .env file from .env.example.
+2. Put your Yoco test secret key in YOCO_SECRET_KEY.
+3. Start the server with:
+
+   node server.js
+
+4. Open http://localhost:3000
+5. Add food to cart.
+6. Choose "Online card payment".
+7. Submit order. The backend creates a Yoco checkout and redirects to Yoco.
+
+WEBHOOK STEPS FOR REAL PAYMENT CONFIRMATION
+1. Deploy the site on a service with HTTPS.
+2. Set PUBLIC_SITE_URL to the deployed domain, for example:
+
+   PUBLIC_SITE_URL=https://lisbons-kitchen.onrender.com
+
+3. Add YOCO_SECRET_KEY.
+4. Log into admin dashboard.
+5. Open Payments tab.
+6. Click "Register Yoco Webhook".
+7. Copy the returned webhook secret into .env as YOCO_WEBHOOK_SECRET.
+8. Restart the server.
+
+IMPORTANT
+- Do not expose YOCO_SECRET_KEY in frontend JavaScript.
+- Do not mark an order as paid from the success page only.
+- Payment status must be confirmed through the webhook.
+
+V7 AUTO WHATSAPP NOTE
+After the Yoco webhook confirms payment, the backend calls WhatsApp Cloud API to send the paid order to the shop. Configure WHATSAPP_SETUP.txt after Yoco webhooks are working.

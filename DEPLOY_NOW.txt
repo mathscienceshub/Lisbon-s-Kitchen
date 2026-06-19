@@ -1,0 +1,36 @@
+LISBON'S KITCHEN V11 DEPLOYMENT STEPS
+
+A. Local final test
+1. Run: node server.js
+2. Open http://localhost:3000
+3. Place a test cash/WhatsApp order.
+4. Open http://localhost:3000/admin.html
+5. Login and move the order through New > Preparing > Ready > Complete.
+6. Open track-order.html and confirm the order status appears.
+
+B. Hosting setup
+1. Upload/push this folder to your hosting platform.
+2. Use start command: node server.js
+3. Use health check path: /api/health
+4. Set environment variables using production.env.example.
+5. Make sure the app has HTTPS.
+6. Make sure data/database.json is stored on persistent storage, not temporary storage.
+
+C. Payment setup
+1. Set PUBLIC_SITE_URL to the final HTTPS domain.
+2. Add YOCO_SECRET_KEY.
+3. Deploy/restart.
+4. Login to admin > Payments > Register Yoco Webhook.
+5. Copy the webhook secret into YOCO_WEBHOOK_SECRET.
+6. Restart and test payment flow.
+
+D. WhatsApp setup
+1. Add WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID.
+2. Confirm SHOP_WHATSAPP_NUMBER is the shop number in international format.
+3. For customer status updates, use an approved WhatsApp utility template in live production.
+
+E. Final handover
+1. Change admin password.
+2. Download a database backup.
+3. Run Admin > Deployment > Run Check.
+4. Give staff the website link, staff dashboard link, password, and backup instructions.

@@ -1,0 +1,33 @@
+LISBON'S KITCHEN - AUTOMATIC WHATSAPP ORDER ALERTS
+
+WHAT THIS VERSION DOES
+When a customer chooses Online card payment and Yoco confirms the payment through the webhook, the backend tries to send the paid order summary to the shop through WhatsApp Cloud API.
+
+IMPORTANT FLOW
+1. Customer adds food to cart.
+2. Customer chooses Online card payment.
+3. Backend saves the order.
+4. Customer is redirected to Yoco Checkout.
+5. Yoco sends a payment webhook to /api/webhooks/yoco.
+6. Backend verifies the Yoco webhook and checks the paid amount/currency.
+7. If payment is valid, order is marked Paid.
+8. Backend sends the order to the shop WhatsApp number.
+
+ENV VARIABLES TO ADD TO .env
+WHATSAPP_ACCESS_TOKEN=your_meta_whatsapp_cloud_api_token_here
+WHATSAPP_PHONE_NUMBER_ID=your_meta_whatsapp_phone_number_id_here
+SHOP_WHATSAPP_NUMBER=27000000000
+WHATSAPP_API_VERSION=v20.0
+
+NOTES
+- SHOP_WHATSAPP_NUMBER must be in international format without + or spaces.
+- The WhatsApp Cloud API sending number may need to be different from the phone that receives shop orders.
+- Use a proper long-lived/production access token before going live.
+- If these keys are missing, paid orders will still be marked Paid, but the dashboard will show Shop WhatsApp: Not Configured.
+- Staff can open the order in the dashboard and click Retry WhatsApp after keys are configured.
+
+LOCAL TESTING LIMITATION
+The full automatic flow needs a deployed HTTPS site because Yoco must reach /api/webhooks/yoco from the internet. Localhost will not receive real Yoco webhook calls unless you use a secure tunnel.
+
+SAFETY
+The WhatsApp alert is only sent after the server verifies the payment webhook. Do not use the payment-success page alone as proof that payment was received.

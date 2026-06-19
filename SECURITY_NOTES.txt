@@ -1,0 +1,10 @@
+SECURITY NOTES FOR LISBON'S KITCHEN V11
+
+1. Do not upload .env publicly. Secrets belong in hosting environment variables.
+2. Do not expose data/database.json publicly. V11 blocks it through the static server and .gitignore excludes it.
+3. Change ADMIN_PASSWORD and TOKEN_SECRET before live use.
+4. Never collect customer card numbers on this website. Use hosted checkout only.
+5. Treat webhook confirmation as the source of truth for paid orders.
+6. Keep regular backups of data/database.json.
+7. For high traffic or multi-branch shops, upgrade the JSON file database to a hosted database.
+8. Use WhatsApp templates for proactive customer notifications outside the customer service window.

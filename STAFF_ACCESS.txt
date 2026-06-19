@@ -1,0 +1,8 @@
+Lisbon's Kitchen Staff Access
+
+Default staff password: lisbons123
+
+Staff dashboard page: admin.html
+Customer tracking page: track-order.html
+
+Important: If ADMIN_PASSWORD is set on Render or another host, use that hosted password instead of the default.

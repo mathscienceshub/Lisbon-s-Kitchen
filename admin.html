@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lisbon's Kitchen staff dashboard for orders, menu, prices, promotions and website settings." />
+  <title>Lisbon's Kitchen | Staff Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-page">
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <a class="brand admin-brand" href="index.html">
+        <span class="brand-mark"><img src="assets/logo.jpg" alt="Lisbon's Kitchen logo" /></span>
+        <span class="brand-text"><strong>LISBON'S</strong><em>KITCHEN</em></span>
+      </a>
+      <h1>Staff Dashboard</h1>
+      <p>Staff access for orders, menu prices, promotions, trading hours and website settings.</p>
+      <form id="loginForm">
+        <label>
+          Staff password
+          <input id="adminPassword" type="password" placeholder="Enter staff password" required />
+        </label>
+        <button class="primary-btn full-width" type="submit">Open Dashboard</button>
+      </form>
+      <p class="access-hint">Only authorised staff should access this dashboard.</p>
+      <p class="small-note">Menu, prices, promotions and public website details are managed from here.</p>
+    </div>
+  </section>
+
+  <header class="admin-topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><img src="assets/logo.jpg" alt="Lisbon's Kitchen logo" /></span>
+      <span class="brand-text"><strong>LISBON'S</strong><em>KITCHEN</em></span>
+    </a>
+    <div class="admin-topbar-actions">
+      <a class="secondary-btn" href="index.html">View Website</a>
+      <button class="danger-outline-btn" type="button" onclick="logoutAdmin()">Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-shell" id="dashboardShell" aria-hidden="true">
+    <aside class="admin-sidebar">
+      <button class="admin-tab active" type="button" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+      <button class="admin-tab" type="button" data-tab="orders" onclick="switchTab('orders')">Orders</button>
+      <button class="admin-tab" type="button" data-tab="menu" onclick="switchTab('menu')">Menu & Prices</button>
+      <button class="admin-tab" type="button" data-tab="payments" onclick="switchTab('payments')">Payments & Updates</button>
+      <button class="admin-tab" type="button" data-tab="settings" onclick="switchTab('settings')">Website Settings</button>
+      <button class="admin-tab" type="button" data-tab="deployment" onclick="switchTab('deployment')">System Status</button>
+    </aside>
+
+    <section class="admin-content">
+      <div id="adminMessage" class="admin-message" role="status" aria-live="polite"></div>
+      <section class="admin-panel active" id="overviewPanel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1>Today at Lisbon's Kitchen</h1>
+          </div>
+          <button class="primary-btn" type="button" onclick="seedSampleOrder()">Add Test Order</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total orders</span><strong id="totalOrdersStat">0</strong></article>
+          <article class="stat-card"><span>Today orders</span><strong id="todayOrdersStat">0</strong></article>
+          <article class="stat-card"><span>New / preparing</span><strong id="openOrdersStat">0</strong></article>
+          <article class="stat-card"><span>Total sales</span><strong id="salesStat">R0</strong></article>
+          <article class="stat-card"><span>Today sales</span><strong id="todaySalesStat">R0</strong></article>
+          <article class="stat-card"><span>Paid sales</span><strong id="paidSalesStat">R0</strong></article>
+          <article class="stat-card"><span>Menu items</span><strong id="menuCountStat">0</strong></article>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-title-row">
+            <div>
+              <h2>Latest orders</h2>
+              <p>Latest saved orders from the backend, with local preview fallback.</p>
+            </div>
+            <button class="secondary-btn" type="button" onclick="switchTab('orders')">View all</button>
+          </div>
+          <div id="latestOrders" class="latest-orders"></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="ordersPanel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">Kitchen Flow</p>
+            <h1>Orders</h1>
+            <p>Change each order status as the kitchen prepares it.</p>
+          </div>
+          <div class="toolbar">
+            <button class="secondary-btn" type="button" onclick="exportOrdersCsv()">Export CSV</button>
+            <button class="secondary-btn" type="button" onclick="exportTodayOrdersCsv()">Export Today</button>
+            <button class="secondary-btn" type="button" onclick="downloadDatabaseBackup()">Backup DB</button>
+            <button class="danger-btn" type="button" onclick="clearOrders()">Clear Orders</button>
+          </div>
+        </div>
+        <div class="orders-controls admin-card">
+          <label>Search order/customer
+            <input id="orderSearchInput" type="search" placeholder="Order number, name, phone or item" oninput="setOrderSearch(this.value)" />
+          </label>
+          <label>Status
+            <select id="orderStatusFilter" onchange="setOrderStatusFilter(this.value)">
+              <option value="All">All statuses</option>
+              <option value="New">New</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Ready">Ready</option>
+              <option value="Complete">Complete</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </label>
+          <label>Payment
+            <select id="orderPaymentFilter" onchange="setOrderPaymentFilter(this.value)">
+              <option value="All">All payments</option>
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Checkout Created">Checkout Created</option>
+              <option value="Failed">Failed</option>
+              <option value="Needs Review">Needs Review</option>
+            </select>
+          </label>
+          <button class="secondary-btn" type="button" onclick="clearOrderFilters()">Clear filters</button>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+
+      <section class="admin-panel" id="menuPanel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">Menu Operations</p>
+            <h1>Menu & Prices</h1>
+            <p>Add, edit and remove meals, prices, categories and popular items shown on the public website.</p>
+          </div>
+          <button class="danger-outline-btn" type="button" onclick="resetMenu()">Reset Menu</button>
+        </div>
+
+        <form class="admin-form admin-card" id="menuForm">
+          <input type="hidden" id="menuItemId" />
+          <label>Meal name<input id="menuName" type="text" placeholder="e.g. Cheese Meal" required /></label>
+          <label>Category<input id="menuCategory" type="text" placeholder="e.g. Toasted Meal" required /></label>
+          <label>Price<input id="menuPrice" type="number" min="0" step="1" placeholder="e.g. 45" required /></label>
+          <label class="wide-field">Description<textarea id="menuDescription" placeholder="Short meal description"></textarea></label>
+          <label class="checkbox-field"><input id="menuPopular" type="checkbox" /> Mark as popular</label>
+          <div class="form-actions wide-field">
+            <button class="primary-btn" type="submit">Save Menu Item</button>
+            <button class="secondary-btn" type="button" onclick="resetMenuForm()">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="admin-card">
+          <div class="card-title-row">
+            <div>
+              <h2>Live website menu</h2>
+              <p>These are the meals and prices customers see on the website.</p>
+            </div>
+          </div>
+          <div id="menuTable" class="menu-table"></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="paymentsPanel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">Payments & Customer Updates</p>
+            <h1>Payments</h1>
+            <p>Use this area to prepare online payments, shop order alerts and customer order updates.</p>
+          </div>
+        </div>
+
+        <div class="payment-roadmap">
+          <article class="admin-card"><span class="roadmap-number">1</span><h2>Online card payments</h2><p>Online card payments can be connected through Yoco hosted checkout.</p></article>
+          <article class="admin-card"><span class="roadmap-number">2</span><h2>Payment confirmation</h2><p>Paid orders are confirmed safely before the order is marked as paid.</p></article>
+          <article class="admin-card"><span class="roadmap-number">3</span><h2>Paid order status</h2><p>Staff can clearly see whether an order is unpaid, pending or paid.</p></article>
+          <article class="admin-card"><span class="roadmap-number">4</span><h2>Shop alerts</h2><p>The shop can receive order alerts when WhatsApp automation is activated.</p></article>
+          <article class="admin-card"><span class="roadmap-number">5</span><h2>Customer status updates</h2><p>Customers can track their order and receive updates when the feature is activated.</p></article>
+          <article class="admin-card"><span class="roadmap-number">6</span><h2>Kitchen slips & receipts</h2><p>Staff can print clean kitchen slips and customer receipts.</p></article>
+        </div>
+
+        <div class="admin-card warning-card">
+          <h2>Payment setup helper</h2>
+          <p>When the business is ready for online payments, the payment confirmation setup can be completed here.</p>
+          <button class="primary-btn" type="button" onclick="registerYocoWebhook()">Prepare Payment Confirmation</button>
+        </div>
+
+        <div class="admin-card warning-card">
+          <h2>Payment safety</h2>
+          <p>Customers are sent to a secure hosted payment page for online card payments. The website does not collect card numbers directly.</p>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="settingsPanel">
+  <div class="admin-heading">
+    <div>
+      <p class="eyebrow">Website Control Centre</p>
+      <h1>Website Settings</h1>
+      <p>Control the public website details, trading hours, promotions, homepage feature and customer-facing notes.</p>
+    </div>
+    <button class="secondary-btn" type="button" onclick="downloadDatabaseBackup()">Download Backup</button>
+  </div>
+
+  <form class="admin-form admin-card settings-form operational-settings-form" id="settingsForm">
+    <div class="wide-field settings-group-title">
+      <h2>Business details</h2>
+      <p>These details appear on the website and inside customer order messages.</p>
+    </div>
+    <label>Shop name<input id="settingShopName" type="text" required /></label>
+    <label>Primary phone<input id="settingPrimaryPhone" type="text" required /></label>
+    <label>WhatsApp number<input id="settingWhatsappNumber" type="text" required /></label>
+    <label>Secondary phone<input id="settingSecondaryPhone" type="text" /></label>
+    <label class="wide-field">Tagline<input id="settingTagline" type="text" /></label>
+    <label class="wide-field">Address<input id="settingAddress" type="text" /></label>
+
+    <div class="wide-field settings-group-title">
+      <h2>Trading hours</h2>
+      <p>Update opening days and times shown on the website.</p>
+    </div>
+    <label>Operating days<input id="settingOperatingDays" type="text" placeholder="Monday to Sunday" /></label>
+    <label>Opening time<input id="settingOpeningTime" type="time" /></label>
+    <label>Closing time<input id="settingClosingTime" type="time" /></label>
+    <label class="wide-field">Trading hours note<input id="settingTradingHours" type="text" placeholder="Open daily - 09:00 to 20:00" /></label>
+
+    <div class="wide-field settings-group-title">
+      <h2>Homepage feature & promotion</h2>
+      <p>Control the main website headline, featured meal, feature image and promotion message.</p>
+    </div>
+    <label class="wide-field">Homepage headline<input id="settingHeroHeadline" type="text" /></label>
+    <label>Featured label<input id="settingHeroFeaturedLabel" type="text" /></label>
+    <label>Featured title<input id="settingHeroFeaturedTitle" type="text" /></label>
+    <label>Featured price text<input id="settingHeroFeaturedPrice" type="text" /></label>
+    <label class="wide-field">Featured image path<input id="settingHeroFeaturedImage" type="text" placeholder="assets/food-7.jpg" /></label>
+    <label class="wide-field">Featured description<textarea id="settingHeroFeaturedText"></textarea></label>
+    <label>Promotion title<input id="settingPromotionTitle" type="text" /></label>
+    <label class="wide-field">Promotion text<textarea id="settingPromotionText"></textarea></label>
+
+    <div class="wide-field settings-group-title">
+      <h2>Gallery & ordering notes</h2>
+      <p>Control the gallery heading and important customer notes.</p>
+    </div>
+    <label class="wide-field">Gallery title<input id="settingGalleryTitle" type="text" /></label>
+    <label class="wide-field">Gallery subtitle<textarea id="settingGallerySubtitle"></textarea></label>
+    <label class="wide-field">Payment note<textarea id="settingPaymentNote"></textarea></label>
+    <label class="wide-field">Delivery/order note<textarea id="settingDeliveryNote"></textarea></label>
+
+    <div class="form-actions wide-field">
+      <button class="primary-btn" type="submit">Save Website Settings</button>
+      <button class="secondary-btn" type="button" onclick="renderSettingsForm()">Reload Saved Settings</button>
+    </div>
+  </form>
+
+  <div class="admin-card settings-help-card">
+    <h2>What staff can control here</h2>
+    <div class="settings-help-grid">
+      <span>Menu prices</span>
+      <span>Popular items</span>
+      <span>Trading hours</span>
+      <span>Contact details</span>
+      <span>Promotions</span>
+      <span>Homepage feature</span>
+      <span>Gallery heading</span>
+      <span>Order notes</span>
+    </div>
+  </div>
+</section>
+
+<section class="admin-panel" id="deploymentPanel">
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">System Status</p>
+            <h1>Website Readiness</h1>
+            <p>Check that the website, storage and business setup are ready.</p>
+          </div>
+          <button class="primary-btn" type="button" onclick="renderDeploymentCheck(true)">Run Check</button>
+        </div>
+
+        <div class="admin-card warning-card">
+          <h2>Launch essentials</h2>
+          <p>Before live orders, confirm the final business details, staff password, payment setup, WhatsApp setup and database backups.</p>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-title-row">
+            <div>
+              <h2>Readiness results</h2>
+              <p>The system checks the most important setup items without showing private values.</p>
+            </div>
+          </div>
+          <div id="deploymentCheckResults" class="deployment-check-results">Click “Run Check” after login.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

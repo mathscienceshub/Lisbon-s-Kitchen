@@ -1,0 +1,39 @@
+LISBON'S KITCHEN - CUSTOMER STATUS UPDATES
+
+WHAT V8 ADDS
+1. Staff changes an order status in admin.html.
+2. The backend saves the new status.
+3. The backend tries to send a WhatsApp update to the customer's phone number.
+4. The admin dashboard records whether the customer update was Sent, Failed, Skipped, Not Configured, or Disabled.
+5. The customer can also open track-order.html and enter the order number to follow progress.
+
+STATUS FLOW
+New -> Preparing -> Ready -> Complete
+Cancelled can be used when the order is stopped.
+
+CUSTOMER OPT-IN
+The checkout form now has a checkbox:
+"Send me WhatsApp updates when my order moves to Preparing, Ready, Complete or Cancelled."
+If the customer unticks it, the backend will skip WhatsApp status updates unless staff manually forces a retry.
+
+ENV SETTINGS
+Add these to .env:
+
+CUSTOMER_WHATSAPP_NOTIFICATIONS=true
+CUSTOMER_WHATSAPP_MODE=text
+CUSTOMER_STATUS_TEMPLATE_NAME=lisbons_order_status_update
+CUSTOMER_STATUS_TEMPLATE_LANGUAGE=en
+
+LIVE WHATSAPP NOTE
+For live proactive customer updates, use CUSTOMER_WHATSAPP_MODE=template with an approved Meta WhatsApp utility template.
+Suggested template body variables:
+Hi {{1}}, your Lisbon's Kitchen order {{2}} is now {{3}}. Total: {{4}}.
+
+If CUSTOMER_WHATSAPP_MODE=text is used, the API sends a free-form text message. This is useful for testing or when the customer service window allows it, but it may fail for proactive messages outside WhatsApp rules.
+
+TRACKING PAGE
+Customer tracking page:
+http://localhost:3000/track-order.html
+
+Example tracking link:
+http://localhost:3000/track-order.html?orderId=MAT-20260501-1234

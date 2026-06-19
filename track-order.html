@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lisbon's Kitchen | Track Order</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a class="brand" href="index.html#home" aria-label="Lisbon's Kitchen home">
+        <span class="brand-mark">L</span>
+        <span class="brand-text"><strong>LISBON'S</strong><em>KITCHEN</em></span>
+      </a>
+      <div class="nav-links open-on-payment">
+        <a href="index.html#menu">Menu</a>
+        <a href="track-order.html">Track Order</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="admin.html">Staff</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="payment-page success-hero">
+    <section class="payment-card tracking-card">
+      <p class="eyebrow">Order Tracking</p>
+      <h1>Track your Lisbon's Kitchen order.</h1>
+      <p>Enter your order number to see the latest kitchen status. This page refreshes automatically while it is open.</p>
+
+      <form class="tracking-form" id="trackingForm">
+        <input id="trackingOrderId" type="text" placeholder="e.g. MAT-20260501-1234" required />
+        <button class="primary-btn" type="submit">Track</button>
+      </form>
+
+      <div id="trackingStatusBox" class="payment-status-box">
+        <p class="payment-page-note">Your order status will appear here.</p>
+      </div>
+
+      <div class="payment-actions">
+        <a class="secondary-btn" href="index.html#menu">Back to Menu</a>
+        <a class="secondary-btn" href="https://wa.me/27000000000" target="_blank" rel="noopener">WhatsApp Shop</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="track-order.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lisbon's Kitchen website for menu browsing, online orders and WhatsApp checkout." />
+  <title>Lisbon's Kitchen | Fresh Kota, Wings & Combos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-ribbon">
+    <div class="top-ribbon-inner">
+      <span>Fresh & Delicious</span>
+      <span>Kotas & Wings</span>
+      <span>Loaded Combos</span>
+      <span>Fast Local Orders</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Lisbon's Kitchen home">
+        <span class="brand-mark"><img src="assets/logo.jpg" alt="Lisbon's Kitchen logo" /></span>
+        <span class="brand-text"><strong>LISBON'S</strong><em>KITCHEN</em></span>
+      </a>
+
+      <button class="mobile-menu-btn" type="button" aria-label="Open menu" onclick="toggleMobileMenu()">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#signature">Highlights</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="track-order.html">Track Order</a>
+        <a href="admin.html">Staff Login</a>
+        <button class="cart-button" type="button" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero premium-hero" id="home">
+      <div class="hero-content premium-hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Lisbon's Kitchen</p>
+          <h1 id="heroHeadline">Fresh kota, wings<br />& loaded flavour.</h1>
+          <p class="hero-lead"><span id="businessTagline">Fresh and delicious meals, kota, wings and loaded combos.</span></p>
+
+          <div class="hero-actions">
+            <a class="primary-btn" href="#menu">Explore Menu</a>
+            <button class="secondary-btn" type="button" onclick="openCart()">Start Order</button>
+          </div>
+
+          <div class="hero-stats premium-stats" aria-label="Menu highlights">
+            <article><strong>R15+</strong><span>Kota menu</span></article>
+            <article><strong>R30+</strong><span>Wings & combos</span></article>
+            <article><strong>R50+</strong><span>Signature special</span></article>
+          </div>
+
+          <div class="hero-premium-note">
+            <div class="note-icon">✦</div>
+            <div>
+              <strong>Made fresh. Served with flavour.</strong>
+              <p>Choose your meal, build your cart and send your order straight to Lisbon\'s Kitchen for confirmation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase premium-showcase">
+          <div class="visual-stack-card feature-tall">
+            <img class="plate-image" id="heroFeaturedImage" src="assets/food-7.jpg" alt="Lisbon's Kitchen featured plate" />
+            <div class="visual-overlay">
+              <span class="signature-pill" id="heroFeaturedLabel">Signature Combo</span>
+              <h2 id="heroFeaturedTitle">The Monate Mpolaye</h2>
+              <p id="heroFeaturedText">Loaded kota, wings and extra chips in one striking customer favourite.</p>
+              <div class="plate-footer">
+                <strong id="heroFeaturedPrice">From R50</strong>
+                <button type="button" onclick="addToCart(28)">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-stack-side">
+            <article class="mini-show-card logo-card">
+              <img class="mini-logo" src="assets/logo.jpg" alt="Lisbon's Kitchen logo" />
+              <div>
+                <p class="mini-eyebrow" id="promotionTitle">Today’s Favourite</p>
+                <h3 id="promotionText">Try the Monate Mpolaye combo with wings, kota and extra chips.</h3>
+              </div>
+            </article>
+            <article class="mini-show-card poster-preview">
+              <img src="assets/poster-monate-mpolaye.jpg" alt="Monate Mpolaye poster" />
+            </article>
+            <article class="mini-show-card quick-bullets">
+              <span>✔ Kota & wings</span>
+              <span>✔ Loaded combos</span>
+              <span>✔ Fast order confirmation</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section signature-section" id="signature">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="eyebrow">Signature Selection</p>
+          <h2>Designed to catch attention</h2>
+          <p>Freshly prepared favourites with bold local flavour.</p>
+        </div>
+        <a class="text-link" href="#menu">Open full menu →</a>
+      </div>
+
+      <div class="signature-grid">
+        <article class="signature-card tall-card">
+          <img src="assets/food-1.jpg" alt="Lisbon's Kitchen loaded plate" />
+          <div class="signature-content">
+            <span class="menu-kicker">House Special</span>
+            <h3>Monate Mpolaye Combo</h3>
+            <p>Wings, kota and extra chips with strong visual appeal for your headline special.</p>
+            <div class="signature-footer">
+              <strong>From R50</strong>
+              <button type="button" onclick="addToCart(28)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="signature-card">
+          <img src="assets/food-9.jpg" alt="Lisbon's Kitchen combo meal" />
+          <div class="signature-content">
+            <span class="menu-kicker">Loaded Kota</span>
+            <h3>Full Russian, Polony, Chips & Cheese</h3>
+            <p>One of the best-value loaded kota options for quick buyers.</p>
+            <div class="signature-footer">
+              <strong>R35</strong>
+              <button type="button" onclick="addToCart(18)">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="signature-card dark-card">
+          <img src="assets/food-6.jpg" alt="Lisbon's Kitchen wings and loaded chips" />
+          <div class="signature-content">
+            <span class="menu-kicker">Crowd Favourite</span>
+            <h3>Wings & Chips</h3>
+            <p>A strong visual section to sell wings combos and fast lunch meals.</p>
+            <div class="signature-footer">
+              <strong>From R45</strong>
+              <button type="button" onclick="addToCart(8)">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section ambience-section">
+      <div class="ambience-layout">
+        <div class="ambience-copy">
+          <p class="eyebrow">Easy local ordering</p>
+          <h2>Good food, clearly displayed.</h2>
+          <p>Lisbon\'s Kitchen brings kota, wings, chips and loaded combos together in one simple ordering experience. Customers can browse, choose and confirm their meals without confusion.</p>
+          <div class="ambience-points">
+            <article><strong>Fresh menu</strong><span>Kota, wings, chips, combos and extras are easy to find.</span></article>
+            <article><strong>Clear ordering</strong><span>Meals are added to cart with quantity controls and total price.</span></article>
+            <article><strong>Order updates</strong><span>Customers can track an order and stay informed.</span></article>
+          </div>
+        </div>
+        <div class="ambience-visuals">
+          <img class="ambience-main" src="assets/food-2.jpg" alt="Lisbon's Kitchen meal with drink" />
+          <img class="ambience-small top" src="assets/food-3.jpg" alt="Lisbon's Kitchen crispy meal" />
+          <img class="ambience-small bottom" src="assets/food-4.jpg" alt="Lisbon's Kitchen meal with blue drink" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-shell" id="menu">
+      <div class="section-heading premium-heading">
+        <div>
+          <p class="eyebrow">Menu Explorer</p>
+          <h2>Browse the full Lisbon's Kitchen menu</h2>
+          <p>Filter by category or search for your favourite meal.</p>
+        </div>
+        <div class="menu-tools">
+          <input id="menuSearch" type="search" placeholder="Search menu..." oninput="setSearch(this.value)" aria-label="Search menu" />
+        </div>
+      </div>
+      <div class="filters" id="categoryFilters" aria-label="Menu categories"></div>
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="order-layout premium-order-layout">
+        <div class="order-copy">
+          <p class="eyebrow yellow-eyebrow">Smooth Ordering</p>
+          <h2>From menu view to kitchen flow</h2>
+          <p>Customers browse the menu, review the cart, and send the order through WhatsApp or online payment when enabled. Staff can follow it through admin and customer updates.</p>
+          <button class="primary-btn light-btn" type="button" onclick="openCart()">Open Cart</button>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span>1</span><h3>Choose</h3><p>Kota, wings, combos and extras are added to the cart.</p></article>
+          <article class="step-card"><span>2</span><h3>Review</h3><p>The cart shows the order summary, quantity controls and total price.</p></article>
+          <article class="step-card"><span>3</span><h3>Confirm</h3><p>The final order can be sent to WhatsApp and managed through the backend.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="about">
+      <div class="story-panel">
+        <div class="story-copy">
+          <p class="eyebrow">Brand Story</p>
+          <h2>Bold local flavour, served fresh.</h2>
+          <p>Lisbon\'s Kitchen is built around generous portions, familiar favourites and meals that satisfy. From simple kota to loaded wings combos, the menu is made for customers who want flavour, value and convenience.</p>
+          <div class="story-features">
+            <article><span>01</span><div><h3>Local favourites</h3><p>Kota, wings and combos are organised clearly for quick ordering.</p></div></article>
+            <article><span>02</span><div><h3>Fresh food display</h3><p>Meal photos show the taste, portions and personality of the kitchen.</p></div></article>
+            <article><span>03</span><div><h3>Smoother orders</h3><p>Customers can order, track progress and receive clear confirmation.</p></div></article>
+          </div>
+        </div>
+        <div class="story-poster-stack">
+          <div class="stack-card stack-large"><img src="assets/poster-monate-mpolaye.jpg" alt="Monate Mpolaye poster" /></div>
+          <div class="stack-card stack-small"><img src="assets/menu-kota-combo.jpg" alt="Kota combo board" /></div>
+          <div class="stack-card stack-small second"><img src="assets/menu-kota-basic.jpg" alt="Kota menu board" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-lux-section" id="gallery">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Visual Presentation</p>
+          <h2 id="galleryTitle">Food display & menu gallery</h2>
+          <p id="gallerySubtitle">A visual taste of Lisbon's Kitchen meals, menu boards and combo specials.</p>
+        </div>
+      </div>
+      <div class="gallery-masonry">
+        <figure class="masonry-card wide"><img src="assets/food-8.jpg" alt="Lisbon's Kitchen large plate" loading="lazy" /></figure>
+        <figure class="masonry-card tall"><img src="assets/food-5.jpg" alt="Lisbon's Kitchen plate with chicken and sandwich" loading="lazy" /></figure>
+        <figure class="masonry-card"><img src="assets/food-1.jpg" alt="Lisbon's Kitchen food display 1" loading="lazy" /></figure>
+        <figure class="masonry-card"><img src="assets/food-2.jpg" alt="Lisbon's Kitchen food display 2" loading="lazy" /></figure>
+        <figure class="masonry-card tall"><img src="assets/poster-monate-mpolaye.jpg" alt="Monate Mpolaye poster" loading="lazy" /></figure>
+        <figure class="masonry-card"><img src="assets/menu-kota-basic.jpg" alt="Kota menu board" loading="lazy" /></figure>
+        <figure class="masonry-card"><img src="assets/menu-wings-eggs.jpg" alt="Wings and eggs menu board" loading="lazy" /></figure>
+        <figure class="masonry-card wide"><img src="assets/food-6.jpg" alt="Lisbon's Kitchen wings and loaded fries" loading="lazy" /></figure>
+        <figure class="masonry-card"><img src="assets/menu-kota-combo.jpg" alt="Kota combo board" loading="lazy" /></figure>
+        <figure class="masonry-card"><img src="assets/food-4.jpg" alt="Meal and blue drink" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Contact & Ordering</p>
+          <h2>Ready to take your order</h2>
+          <p>Find the kitchen, contact the team and confirm your order details.</p>
+        </div>
+      </div>
+      <div class="contact-info-grid premium-contact-grid">
+        <article class="quick-info-card"><span>📍</span><div><h3>Location</h3><p id="businessAddress">Business address to be confirmed</p></div></article>
+        <article class="quick-info-card"><span>📱</span><div><h3>Phone / WhatsApp</h3><p id="businessPrimaryPhone">Phone number to be confirmed</p><p id="businessSecondaryPhone">Second number to be confirmed</p></div></article>
+        <article class="quick-info-card"><span>💳</span><div><h3>Payment</h3><p id="businessPaymentNote">Cash, EFT, payment link request, or Yoco online checkout</p></div></article>
+      </div>
+      <div class="contact-card final-cta-card luxury-cta">
+        <div>
+          <p class="eyebrow" id="businessNameEyebrow">Lisbon's Kitchen</p>
+          <h2>Fresh. Delicious. Made for you.</h2>
+          <p id="businessDeliveryNote">Fresh food with orders confirmed through WhatsApp.</p>
+          <p class="small-note"><span id="businessOperatingDays">Monday to Sunday</span> · <span id="businessOpeningTime">09:00</span> - <span id="businessClosingTime">20:00</span></p>
+          <p class="small-note" id="businessHours">Open daily - times to be confirmed</p>
+        </div>
+        <div class="contact-actions">
+          <a class="primary-btn" id="businessWhatsAppLink" href="https://wa.me/27000000000" target="_blank" rel="noopener">WhatsApp Shop</a>
+          <a class="secondary-btn" id="businessCallLink" href="tel:+27000000000">Call Now</a>
+        </div>
+      </div>
+      <div class="client-order-note"><strong>Simple order flow:</strong><span>Browse the menu, add your favourites to cart and confirm your order with Lisbon\'s Kitchen.</span></div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <div><p class="eyebrow">Your Order</p><h2>Cart Summary</h2><span id="orderNumber" class="order-number">Order #</span></div>
+      <button class="close-cart" type="button" onclick="closeCart()" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-body">
+      <section class="cart-summary" aria-label="Cart items">
+        <div class="cart-title-row"><h3>Selected meals</h3><button type="button" class="clear-cart" onclick="clearCart()">Clear</button></div>
+        <div class="cart-items" id="cartItems"></div>
+      </section>
+      <form class="checkout-form" id="checkoutForm">
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">R0</strong></div>
+        <div class="form-grid">
+          <label>Your name<input id="customerName" type="text" placeholder="e.g. Sisa" required /></label>
+          <label>Phone number<input id="customerPhone" type="tel" placeholder="e.g. 072 000 0000" required /></label>
+          <label>Order type<select id="orderType" required><option value="Pickup">Pickup</option><option value="Delivery">Delivery</option></select></label>
+          <label>Payment option<select id="paymentMethod" required><option value="Cash / Pay on collection">Cash / Pay on collection</option><option value="EFT">EFT</option><option value="Payment link request">Request payment link</option><option value="Online Card / Yoco Checkout">Online card payment</option></select></label>
+          <label class="wide-field">Notes / delivery address<textarea id="customerNote" placeholder="Add address, sauces, pickup time or special instructions"></textarea></label>
+          <label class="wide-field checkbox-field customer-update-optin"><input id="customerUpdatesOptIn" type="checkbox" checked /><span>Send me WhatsApp updates when my order moves to Preparing, Ready, Complete or Cancelled.</span></label>
+        </div>
+        <button class="primary-btn full-width" type="submit">Send Order on WhatsApp</button>
+        <p class="payment-note">Cash, EFT and payment-link orders go to WhatsApp. Online card payment redirects to Yoco when keys are configured.</p>
+      </form>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+  <footer class="site-footer premium-footer">
+    <div>
+      <strong id="footerBusinessName">LISBON'S KITCHEN</strong>
+      <p>© 2026 <span id="footerBusinessNameText">Lisbon's Kitchen</span>. Online menu browsing and safe order placement.</p>
+      <p><a href="track-order.html">Track an Order</a> · <a href="admin.html">Staff Login</a></p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
